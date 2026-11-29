@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk" data-division="women">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Головна — Волейбольна платформа</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="page-main page-main-flush">
+    <div class="container">
+      <!-- 1. Editorial Hero -->
+      <section class="hero-editorial">
+        <div class="hero-ribbon"></div>
+        <div class="hero-stripe" id="hero-stripe">СУПЕРЛІГА 2026/2027</div>
+        <div class="hero-top">
+          <div>
+            <span class="hero-kicker" id="hero-kicker">ЖІНОЧИЙ ДИВІЗІОН · СЕЗОН 2026/2027</span>
+            <h1 class="hero-headline" id="hero-headline">ВОЛЕЙБОЛЬНА<br>СУПЕРЛІГА</h1>
+            <p class="hero-lead" data-i18n="home_subtitle"></p>
+          </div>
+          <div class="hero-stats-pill" id="hero-stats-pill">
+            <span><strong id="stat-teams-count">—</strong> команд</span>
+            <span><strong id="stat-matches-count">—</strong> матчів</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn-pill-dark" href="/rankings/teams" data-i18n="link_all_teams_ranking"></a>
+            <a class="btn" href="/schedule" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" data-i18n="link_all_schedule"></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. Ticker / Marquee -->
+    <div class="ticker-bar" aria-hidden="true">
+      <div class="ticker-track" id="ticker-track">
+        <span>СУПЕРЛІГА УКРАЇНИ 2026/2027</span>
+        <span>•</span>
+        <span>ОФІЦІЙНІ ПРОТОКОЛИ ПАРТІЙ</span>
+        <span>•</span>
+        <span>АВТОМАТИЧНИЙ РЕЙТИНГ КОМАНД І ГРАВЦІВ</span>
+        <span>•</span>
+        <span>ЖІНОЧИЙ ТА ЧОЛОВІЧИЙ ДИВІЗІОНИ</span>
+        <span>•</span>
+        <span>СУПЕРЛІГА УКРАЇНИ 2026/2027</span>
+        <span>•</span>
+        <span>ОФІЦІЙНІ ПРОТОКОЛИ ПАРТІЙ</span>
+        <span>•</span>
+        <span>АВТОМАТИЧНИЙ РЕЙТИНГ КОМАНД І ГРАВЦІВ</span>
+        <span>•</span>
+        <span>ЖІНОЧИЙ ТА ЧОЛОВІЧИЙ ДИВІЗІОНИ</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- 3. Aura Bento Section (01-04) -->
+      <section class="aura-section">
+        <h2 class="aura-title" id="aura-heading">Огляд дивізіону</h2>
+        <div class="grid-2">
+          <article class="bento-card">
+            <div class="card-header">
+              <div>
+                <span class="bento-num">01</span>
+                <h3 class="card-title" data-i18n="home_recent"></h3>
+              </div>
+              <a class="bento-arrow" href="/results" title="Усі результати">↗</a>
+            </div>
+            <div id="block-recent"></div>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-header">
+              <div>
+                <span class="bento-num">02</span>
+                <h3 class="card-title" data-i18n="home_top_teams"></h3>
+              </div>
+              <a class="bento-arrow" href="/rankings/teams" title="Повний рейтинг команд">↗</a>
+            </div>
+            <div id="block-top-teams"></div>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-header">
+              <div>
+                <span class="bento-num">03</span>
+                <h3 class="card-title" data-i18n="home_top_players"></h3>
+              </div>
+              <a class="bento-arrow" href="/rankings/players" title="Повний рейтинг гравців">↗</a>
+            </div>
+            <div id="block-top-players"></div>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-header">
+              <div>
+                <span class="bento-num">04</span>
+                <h3 class="card-title" data-i18n="home_upcoming"></h3>
+              </div>
+              <a class="bento-arrow" href="/schedule" title="Увесь розклад">↗</a>
+            </div>
+            <div id="block-upcoming"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Dark Contrast Clubs Showcase Band -->
+      <section class="dark-band">
+        <div class="dark-band-header">
+          <div>
+            <h2 class="dark-band-title" id="clubs-band-title">Команди дивізіону</h2>
+            <p class="dark-band-sub" id="clubs-band-sub">Офіційні клуби сезону 2026/2027 — перейдіть на картку, щоб побачити склад, турніри та матчі.</p>
+          </div>
+          <a class="btn btn-pill-dark" href="/teams" style="border-color:rgba(255,255,255,0.28);" data-i18n="nav_teams"></a>
+        </div>
+        <div id="block-clubs-showcase"></div>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="/js/pages/home.js"></script>
+</body>
+</html>

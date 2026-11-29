@@ -1,0 +1,827 @@
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.btn-primary {
+  background-color: var(--bg-header);
+  color: var(--text-on-header);
+  border-color: var(--bg-header);
+}
+
+.btn-primary:hover {
+  border-color: var(--accent);
+}
+
+.btn-danger {
+  color: var(--status-loss);
+  border-color: var(--status-loss);
+}
+
+.btn-header {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--text-on-header);
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.btn-header:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Картки */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+}
+
+.card-compact {
+  padding: var(--space-4);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.card-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* Стани блоків */
+.state-box {
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-control);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.state-box.is-error {
+  border-color: var(--status-loss);
+  color: var(--status-loss);
+}
+
+.state-box .btn {
+  margin-top: var(--space-3);
+}
+
+/* Картка гравця (фото 3:4 або нейтральна мітка) */
+.entity-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.entity-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.player-media {
+  aspect-ratio: 3 / 4;
+  background-color: var(--bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.player-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-media {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-control);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.team-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.monogram {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.team-media .monogram {
+  font-size: 20px;
+}
+
+.entity-body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.entity-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.entity-meta {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.team-row-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+/* Профіль */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.meta-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.meta-item {
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+}
+
+.meta-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meta-value {
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* Бейджі статусів */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background-color: var(--bg-page);
+  color: var(--text-secondary);
+}
+
+.badge-accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.badge-win {
+  color: var(--status-win);
+  font-weight: 700;
+}
+
+.badge-loss {
+  color: var(--status-loss);
+  font-weight: 700;
+}
+
+/* Рядки матчів */
+.match-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.match-row {
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--bg-page);
+  transition: border-color 0.15s ease;
+}
+
+.match-row:hover {
+  border-color: var(--accent);
+}
+
+.match-date {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.match-teams {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.match-sub {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.match-score {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sets-inline {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+@media (max-width: 680px) {
+  .match-row {
+    grid-template-columns: 1fr;
+  }
+  .sets-inline {
+    text-align: left;
+  }
+}
+
+/* Пошукова панель */
+.toolbar {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.toolbar .form-input {
+  max-width: 340px;
+}
+
+/* Таблиці */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th {
+  background-color: var(--bg-header);
+  color: var(--text-on-header);
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.data-table .col-num {
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table .col-sticky {
+  position: sticky;
+  left: 0;
+  background-color: var(--bg-surface);
+}
+
+/* Вкладки */
+.tab-links {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.tab-link {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--bg-surface);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tab-link.is-active {
+  background-color: var(--bg-header);
+  color: var(--text-on-header);
+  border-color: var(--bg-header);
+}
+
+/* Форми */
+.form-card {
+  max-width: 440px;
+  margin: var(--space-6) auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--space-3);
+}
+
+.form-label {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+}
+
+.form-textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.form-error {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--status-loss);
+  color: var(--status-loss);
+  font-size: 14px;
+}
+
+.form-success {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--status-win);
+  color: var(--status-win);
+  font-size: 14px;
+}
+
+.admin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+
+.set-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 1fr auto;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.season-heading {
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin: var(--space-6) 0 var(--space-3);
+  color: var(--accent);
+}
+
+
+/* ====== FLYING PHOENIX EDITORIAL COMPONENTS ====== */
+.btn-header {
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 6px 11px;
+  font-size: 12.5px;
+  border-radius: 999px;
+}
+.btn-header:hover { border-color: var(--accent); }
+
+.btn-pill-dark {
+  background-color: var(--bg-dark-band);
+  color: #FFFFFF;
+  border: 1px solid var(--bg-dark-band);
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.btn-pill-dark:hover { background-color: var(--accent); border-color: var(--accent); }
+
+.hero-editorial {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bg-dark-band) 0%, #1d2230 100%);
+  color: #FFFFFF;
+  padding: 40px 36px 32px;
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-ribbon {
+  position: absolute;
+  inset: -40% -10% auto -10%;
+  height: 150%;
+  background: radial-gradient(circle at 75% 30%, var(--accent-glow), transparent 60%),
+              radial-gradient(circle at 18% 85%, var(--accent-glow), transparent 55%);
+  pointer-events: none;
+}
+
+.hero-stripe {
+  position: absolute;
+  right: -60px;
+  top: 38px;
+  transform: rotate(-11deg);
+  background: var(--accent-ribbon);
+  color: #111216;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 96px;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.hero-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.hero-kicker {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.hero-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6.2vw, 72px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.hero-lead {
+  max-width: 520px;
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+}
+
+.hero-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.hero-stats-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 13.5px;
+}
+
+.hero-stats-pill strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--accent-soft);
+  margin-right: 4px;
+}
+
+/* Біжучий рядок (ticker) */
+.ticker-bar {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+  padding: 10px 0;
+  margin-bottom: var(--space-8);
+}
+
+.ticker-track {
+  display: flex;
+  gap: 36px;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  animation: vpTicker 28s linear infinite;
+}
+
+@keyframes vpTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Секція з радіальним сяйвом дивізіону + нумеровані bento-картки (01–04) */
+.aura-section {
+  position: relative;
+  border-radius: 28px;
+  padding: 36px 28px;
+  background: radial-gradient(circle at 50% 62%, var(--accent-glow), transparent 68%),
+              var(--bg-surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: var(--space-8);
+  transition: background 0.35s ease;
+}
+
+.aura-title {
+  text-align: center;
+  margin: 0 0 28px;
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.bento-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.bento-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 2px 11px;
+  margin-bottom: 10px;
+}
+
+.bento-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.bento-arrow:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Контрастна темна смуга команд (Directions band) */
+.dark-band {
+  background-color: var(--bg-dark-band);
+  color: var(--text-on-dark);
+  border-radius: 28px;
+  padding: 36px 28px;
+  margin-bottom: var(--space-8);
+}
+
+.dark-band-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.dark-band-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.dark-band-sub {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 520px;
+  font-size: 14.5px;
+}
+
+.club-showcase-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.club-showcase-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+.club-showcase-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.club-showcase-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.club-showcase-meta {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* Календарна сітка розкладу */
+.schedule-strip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.schedule-strip-head {
+  background: var(--accent-soft);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+}
+.schedule-strip-body {
+  padding: 20px;
+}
+
+
+/* ====== FIX: АКУРАТНЕ СКРУГЛЕННЯ КАРТОК І ПОЛІВ ====== */
+.meta-item,
+.match-row,
+.state-box,
+.form-input,
+.form-select,
+.form-textarea {
+  border-radius: 14px;
+}

@@ -1,0 +1,131 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: local('Barlow Condensed SemiBold'), url('/fonts/BarlowCondensed-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: local('Barlow Condensed Bold'), url('/fonts/BarlowCondensed-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: local('Manrope Regular'), url('/fonts/Manrope-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: local('Manrope Medium'), url('/fonts/Manrope-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: local('Manrope SemiBold'), url('/fonts/Manrope-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ====== ЖІНОЧИЙ ДИВІЗІОН (ЛАВАНДОВО-ФІОЛЕТОВА РЕДАКЦІЙНА ПАЛІТРА) ====== */
+:root,
+[data-division="women"] {
+  --bg-page: #F2F1F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #ECEAF4;
+  --bg-dark-band: #111216;
+  --text-primary: #111216;
+  --text-secondary: #5B5D6B;
+  --text-on-dark: #F7F7FA;
+  --bg-header: #FFFFFF;
+  --text-on-header: #111216;
+  --accent: #8B6BFF;
+  --accent-soft: #DDD4FF;
+  --accent-glow: rgba(139, 107, 255, 0.34);
+  --accent-ribbon: #A88FFF;
+  --border: #E0DDE9;
+  --status-win: #1F7A4D;
+  --status-loss: #B43E4B;
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --container-max: 1180px;
+  --radius-card: 20px;
+  --radius-control: 999px;
+  --shadow-card: 0 10px 32px rgba(17, 18, 22, 0.06);
+}
+
+/* ====== ЧОЛОВІЧИЙ ДИВІЗІОН (КОБАЛЬТОВО-КРИЖАНА ПАЛІТРА) ====== */
+[data-division="men"] {
+  --bg-page: #EEF2F7;
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #E4ECF7;
+  --bg-dark-band: #0D1420;
+  --text-primary: #0F172A;
+  --text-secondary: #52627A;
+  --text-on-dark: #F1F5F9;
+  --bg-header: #FFFFFF;
+  --text-on-header: #0F172A;
+  --accent: #2563EB;
+  --accent-soft: #BFDBFE;
+  --accent-glow: rgba(37, 99, 235, 0.28);
+  --accent-ribbon: #3B82F6;
+  --border: #D5E0EE;
+  --status-win: #15803D;
+  --status-loss: #B91C1C;
+}
+
+/* ====== ТЕМНА ТЕМА (ЗБЕРІГАЄ КОЛІР ДИВІЗІОНУ!) ====== */
+[data-theme="dark"][data-division="women"],
+[data-theme="dark"] {
+  --bg-page: #0D0E13;
+  --bg-surface: #161822;
+  --bg-surface-soft: #1F2233;
+  --bg-dark-band: #07080B;
+  --text-primary: #F3F2F8;
+  --text-secondary: #A2A5B8;
+  --bg-header: #11131B;
+  --text-on-header: #F3F2F8;
+  --accent: #B39BFF;
+  --accent-soft: rgba(179, 155, 255, 0.2);
+  --accent-glow: rgba(157, 126, 255, 0.32);
+  --accent-ribbon: #9D7EFF;
+  --border: #2A2D3E;
+  --status-win: #6EE7B7;
+  --status-loss: #FCA5A5;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"][data-division="men"] {
+  --bg-page: #0A101A;
+  --bg-surface: #121B2B;
+  --bg-surface-soft: #19263D;
+  --bg-dark-band: #060A11;
+  --text-primary: #EEF4FF;
+  --text-secondary: #98ACC8;
+  --bg-header: #0E1624;
+  --text-on-header: #EEF4FF;
+  --accent: #60A5FA;
+  --accent-soft: rgba(96, 165, 250, 0.2);
+  --accent-glow: rgba(59, 130, 246, 0.34);
+  --accent-ribbon: #3B82F6;
+  --border: #23334D;
+  --status-win: #6EE7B7;
+  --status-loss: #FCA5A5;
+}
