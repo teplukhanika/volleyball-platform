@@ -1,18 +1,26 @@
 {
   "name": "volleyball-platform",
-  "version": "0.1.0",
-  "description": "Вебплатформа волейбольних змагань і рейтингів (Етапи 1-3: каркас, схема PostgreSQL, авторизація адміністратора)",
+  "version": "1.0.0",
+  "description": "Вебплатформа та Android-застосунок (Capacitor) для Чемпіонатів України з волейболу (2017–2027) з AI-аналітикою",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
     "dev": "node --watch backend/server.js",
     "migrate": "node backend/db/migrate.js",
-    "create-admin": "node backend/db/create-admin.js"
+    "create-admin": "node backend/db/create-admin.js",
+    "android:init": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
     "express": "^4.21.1",
     "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
   },
   "engines": {
     "node": ">=18.0.0"

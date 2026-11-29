@@ -12,7 +12,30 @@ async function loadMatch() {
   if (!mount) return;
   mount.innerHTML = `<div class="state-box">${t('state_loading')}</div>`;
   try {
-    const { match } = await apiRequest(`/matches/${encodeURIComponent(matchId)}`);
+    const [{ match }, predRes] = await Promise.all([
+      apiRequest(`/matches/${encodeURIComponent(matchId)}`, { skipDivision: true, skipSeason: true }),
+      apiRequest(`/ai/predict/match/${encodeURIComponent(matchId)}`, { skipDivision: true, skipSeason: true }).catch(() => null)
+    ]);
+
+    const pred = predRes?.prediction;
+    const predictionHtml = pred ? `
+      <section class="card" style="border-left:4px solid var(--accent);">
+        <div class="card-header">
+          <h2 class="card-title">✦ ML-прогноз результату матчу</h2>
+          <span class="badge badge-accent">${escapeHtml(pred.model)} · Прогноз: ${escapeHtml(pred.predictedScore)}</span>
+        </div>
+        <div class="prob-labels">
+          <span><strong>${escapeHtml(match.home_team_name)}</strong> — ${pred.homeProbability}%</span>
+          <span>${pred.awayProbability}% — <strong>${escapeHtml(match.away_team_name)}</strong></span>
+        </div>
+        <div class="prob-bar">
+          <div class="prob-fill-home" style="width:${pred.homeProbability}%"></div>
+        </div>
+        <div class="entity-meta" style="margin-top:10px;">
+          Фактори моделі: рейтинг (${pred.features.homeRating} vs ${pred.features.awayRating}), відсоток перемог (${pred.features.homeWinRate}% vs ${pred.features.awayWinRate}%), коеф. м’ячів (${pred.features.homePointRatio} vs ${pred.features.awayPointRatio}) + перевага домашнього майданчика.
+        </div>
+      </section>
+    ` : '';
 
     const setsRows = (match.sets || []).map((s) => `
       <tr>
@@ -46,8 +69,14 @@ async function loadMatch() {
             <a href="/teams/${encodeURIComponent(match.away_team_slug)}">${escapeHtml(match.away_team_name)}</a>
           </h1>
           <div class="page-rule"></div>
-          <div style="margin-top:12px;"><span class="badge badge-accent">${escapeHtml(formatStatus(match.status))}</span></div>
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <span class="badge badge-accent">${escapeHtml(formatStatus(match.status))}</span>
+            ${match.status === 'finished' ? `<button type="button" class="btn btn-primary btn-sm" id="ai-match-scout-btn">✦ AI-розбір матчу</button>` : ''}
+          </div>
+          <div id="ai-match-insight-box" style="margin-top:14px;"></div>
         </section>
+
+        ${predictionHtml}
 
         <section class="card">
           <div class="card-header"><h2 class="card-title">${t('label_sets')}</h2></div>
@@ -71,12 +100,7 @@ async function loadMatch() {
             <div class="table-wrap"><table class="data-table">
               <thead>
                 <tr>
-                  <th>Гравець</th>
-                  <th>Команда</th>
-                  <th class="col-num">Атаки</th>
-                  <th class="col-num">Блоки</th>
-                  <th class="col-num">Ейси</th>
-                  <th class="col-num">Помилки</th>
+                  <th>Гравець</th><th>Команда</th><th class="col-num">Атаки</th><th class="col-num">Блоки</th><th class="col-num">Ейси</th><th class="col-num">Помилки</th>
                 </tr>
               </thead>
               <tbody>${statRows}</tbody>
@@ -85,6 +109,22 @@ async function loadMatch() {
         </section>
       </div>
     `;
+
+    document.getElementById('ai-match-scout-btn')?.addEventListener('click', async () => {
+      const box = document.getElementById('ai-match-insight-box');
+      box.innerHTML = `<div class="state-box">Генерую AI-розбір...</div>`;
+      try {
+        const { insight } = await apiRequest(`/ai/insights/match/${encodeURIComponent(matchId)}`, { skipDivision: true, skipSeason: true });
+        box.innerHTML = `
+          <div class="ai-insight-card">
+            <div>${escapeHtml(insight.content)}</div>
+            <div class="ai-meta-tag">${escapeHtml(insight.model)} · ${insight.cached ? 'з кешу PostgreSQL' : 'щойно згенеровано'}</div>
+          </div>
+        `;
+      } catch (err) {
+        box.innerHTML = `<div class="form-error">${escapeHtml(err.message)}</div>`;
+      }
+    });
   } catch (err) {
     mount.innerHTML = `<div class="state-box is-error">${escapeHtml(err.message || t('state_error'))}</div>`;
   }

@@ -7,6 +7,7 @@ const teamsController = require('../controllers/teams.controller');
 const tournamentsController = require('../controllers/tournaments.controller');
 const matchesController = require('../controllers/matches.controller');
 const statsController = require('../controllers/stats.controller');
+const aiController = require('../controllers/ai.controller');
 const { requireAdmin, requireCustomHeader } = require('../middleware/auth.middleware');
 const { createLoginRateLimiter } = require('../middleware/rate-limit.middleware');
 
@@ -45,5 +46,8 @@ router.patch('/matches/:id', matchesController.update);
 router.delete('/matches/:id', matchesController.remove);
 router.get('/matches/:id/player-stats', statsController.getMatchStatsAdmin);
 router.put('/matches/:id/player-stats', statsController.replaceMatchStats);
+
+// AI-парсер протоколу матчу (Text -> JSON)
+router.post('/ai/parse-protocol', aiController.parseProtocol);
 
 module.exports = router;

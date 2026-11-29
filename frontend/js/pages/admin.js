@@ -608,6 +608,13 @@ function renderMatchesSection() {
               <strong>Партії (очки господарів / гостей)</strong>
               <button type="button" class="btn btn-sm" id="add-set-btn">${t('btn_add_set')}</button>
             </div>
+            <div style="margin-bottom:10px;padding:12px;border:1px dashed var(--accent);border-radius:12px;">
+              <label class="form-label">✦ AI-парсер протоколу (вставте текст новини/рахунку, напр.: «25:20, 22:25, 25:18, 25:21»)</label>
+              <div style="display:flex;gap:8px;margin-top:6px;">
+                <input class="form-input" id="ai-protocol-text" placeholder="Вставте текст результату матчу...">
+                <button type="button" class="btn btn-sm btn-primary" id="ai-parse-protocol-btn">Розпізнати</button>
+              </div>
+            </div>
             <div id="sets-container"></div>
           </div>
 
@@ -665,6 +672,25 @@ function renderMatchesSection() {
 
   sets.forEach((s) => addSetRow(s.home_points, s.away_points));
   document.getElementById('add-set-btn')?.addEventListener('click', () => addSetRow());
+  document.getElementById('ai-parse-protocol-btn')?.addEventListener('click', async () => {
+    const rawText = document.getElementById('ai-protocol-text')?.value.trim();
+    if (!rawText) return;
+    clearMsg();
+    try {
+      const { parsed } = await apiRequest('/admin/ai/parse-protocol', { method: 'POST', body: { text: rawText } });
+      if (!parsed.sets || parsed.sets.length === 0) {
+        showMsg('Не вдалося знайти рахунок партій у тексті.', true);
+        return;
+      }
+      setsContainer.innerHTML = '';
+      parsed.sets.forEach((s) => addSetRow(s.homePoints, s.awayPoints));
+      const statusSel = document.querySelector('#match-form select[name="status"]');
+      if (statusSel && parsed.status) statusSel.value = parsed.status;
+      showMsg(`AI-парсер (${parsed.mode}) розпізнав ${parsed.sets.length} партій. Перевірте й натисніть Зберегти.`);
+    } catch (err) {
+      showMsg(err.message, true);
+    }
+  });
 
   document.getElementById('cancel-match')?.addEventListener('click', () => {
     editingMatch = null;

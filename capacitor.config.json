@@ -1,0 +1,8 @@
+{
+  "appId": "ua.volleyball.platform",
+  "appName": "Волейбольна платформа",
+  "webDir": "frontend",
+  "server": {
+    "androidScheme": "https"
+  }
+}

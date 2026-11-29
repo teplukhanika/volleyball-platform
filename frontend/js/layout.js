@@ -1,3 +1,4 @@
+import { initAiChatWidget } from './ai-chat.js';
 import { initI18n, getLang, setLang, t } from './i18n.js';
 import { initTheme, getTheme, toggleTheme } from './theme.js';
 import { initDivision, getDivision, setDivision } from './division.js';
@@ -98,6 +99,7 @@ export function initLayout() {
   }
 
   initI18n();
+  initAiChatWidget();
   updateControls();
 
   document.getElementById('season-select')?.addEventListener('change', (e) => {
